@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - .github/workflows/build-nix.yml
+      - Justfile
+      - flake.*
+      - boards/**
+      - zephyr/module.yml
       - config/**
       - build.yaml
 
@@ -37,24 +42,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+
       - name: Set up West and Zephyr SDK
-        uses: urob/zmk-actions/setup-sdk@v12.0.0
-        with:
-          toolchain: zephyr
-
-      - name: Add protoc for ZMK Studio
-        if: ${{ contains(matrix.cmake-args, 'CONFIG_ZMK_STUDIO=y') }}
-        run: |
-          nix profile install nixpkgs#protobuf nixpkgs#python3Packages.protobuf
-          echo "$HOME/.nix-profile/bin" >> $GITHUB_PATH
-          echo "PYTHONPATH=$HOME/.nix-profile/lib/python3.13/site-packages${PYTHONPATH:+:$PYTHONPATH}" >> $GITHUB_ENV
-
-      - name: Pull in ZMK and Zephyr modules
-        uses: urob/zmk-actions/setup-zmk@v12.0.0
-        id: setup-zmk
-        with:
-          config: config
-          always-update-west: true
+        run: nix develop --command just init
 
       - name: Prepare variables
         shell: bash -x {0}
@@ -73,17 +64,15 @@ jobs:
           fi
 
           echo "build_dir=$(mktemp -p ${RUNNER_TEMP} -d build.XXXXXXXXXX)" >> $GITHUB_ENV
-          echo "zmk_src_dir=${{ steps.setup-zmk.outputs.zmk-src-dir }}" >> $GITHUB_ENV
           echo "extra_west_args=${extra_west_args}" >> $GITHUB_ENV
           echo "extra_cmake_args=${shield:+-DSHIELD=\"$shield\"}${zmk_load_arg}" >> $GITHUB_ENV
           echo "display_name=${shield:+$shield - }${board}" >> $GITHUB_ENV
           echo "artifact_name=${artifact_name:-${shield:+$shield-}${board//\//_}-zmk}" >> $GITHUB_ENV
 
       - name: West Build (${{ env.display_name }})
-        working-directory: ${{ steps.setup-zmk.outputs.workspace }}
         shell: sh -x {0}
         run: |
-          west build -s "${zmk_src_dir}" -d "${{ env.build_dir }}" -b "${{ matrix.board }}" \
+          nix develop --command west build -s zmk/app -d "${{ env.build_dir }}" -b "${{ matrix.board }}" \
             ${{ env.extra_west_args }} -- -DZMK_CONFIG=$(realpath config) \
             ${{ env.extra_cmake_args }} ${{ matrix.cmake-args }}
 
