@@ -8,3 +8,4 @@ zephyr
 zmk
 .history
 *.lck
+*.kicad_prl
