@@ -99,3 +99,7 @@ west build -s zmk/app -d build/right -b nice_nano@2.0.0//zmk -- \
 Flash `build/left/zephyr/zmk.uf2` and `build/right/zephyr/zmk.uf2` to their respective halves. Both files have the same name, so keep them in separate directories.
 
 The builds read your keymap directly from the repository. If [west.yml](config/west.yml) changes, copy it into the West workspace's `config/` directory again and run `west update`. See [build.yaml](build.yaml) for all targets, including the settings reset image.
+
+## License
+
+Autotome’s original firmware configuration and build scripts use [MIT](LICENSES/MIT.txt), the PCB and case designs use [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt), and the documentation uses [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See the [licensing guide](LICENSE.md) for attribution and third-party exclusions.
