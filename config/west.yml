@@ -1,20 +1,5 @@
-# This file specifies the build dependencies for Github Action workflows and
-# for local build environments. The workspace has four toplevel directories
-# containing the user config, modules, zephyr and ZMK.
-#
-# ZMK-Workspace
-# ├── config
-# ├── modules
-# ├── zephyr
-# └── zmk
-#
-# To create a local build environment, clone this repository and then run the
-# following commands from its toplevel directory:
-#
-# $ west init -l config
-# $ west update
-# $ west zephyr-export
-#
+# Run just init at the repository root. Keep the Zephyr checkout separate
+# from zephyr/module.yml, which registers the Autotome shield.
 ---
 manifest:
   defaults:
@@ -56,6 +41,7 @@ manifest:
     # Only source necessary Zephyr modules. Remove this entire section to restore
     # the default (needed for less common hardware).
     - name: zephyr
+      path: zephyr-upstream
       remote: zmkfirmware
       revision: 58a5874a446ace2893a196848282d271a551e512 # v4.1.0+zmk-fixes
       clone-depth: 1

@@ -67,38 +67,29 @@ To remap keys over USB, connect the left half, open [ZMK Studio](https://zmk.stu
 
 ## Build firmware locally
 
-Start in the repository root with a ZMK development environment including West, the Zephyr ARM toolchain, and Protocol Buffers. If you use Nix with flakes enabled, run `nix develop` first.
-
-Use a separate West workspace so the Zephyr checkout has its own directory. This repository's [zephyr/module.yml](zephyr/module.yml) registers the keyboard shield.
+With Git and Nix (flakes enabled), run the following in a terminal:
 
 ```sh
-# One-time setup in a new sibling directory
-repo="$PWD"
-mkdir ../autotome-west
-cd ../autotome-west
-mkdir config
-cp "$repo/config/west.yml" config/
-west init -l config
-west update
+git clone https://github.com/permafrost06/autotome.git
+cd autotome
+nix develop
+just init
+just build all
 ```
 
-Run these commands from the same West workspace. In a new shell, set `repo` to the absolute path of the Autotome repository again.
+If you already have a ZMK development environment, skip `nix develop`. You need West, the Zephyr ARM toolchain, Just, jq, Python yq, `protoc`, and the Python `protobuf` package.
 
-```sh
-export ZEPHYR_BASE="$PWD/zephyr"
+Run `just init` once per checkout. It downloads the pinned dependencies into the repository root. West puts Zephyr in `zephyr-upstream/`, leaving [zephyr/module.yml](zephyr/module.yml) in place so ZMK can find the Autotome shield.
 
-west build -s zmk/app -d build/left -b nice_nano@2.0.0//zmk \
-  -S studio-rpc-usb-uart -- -DZMK_CONFIG="$repo/config" \
-  -DZMK_EXTRA_MODULES="$repo" -DSHIELD=autotome_left -DCONFIG_ZMK_STUDIO=y
+Find the UF2 files in `firmware/`. Flash the files starting with `autotome_left-` and `autotome_right-` to the corresponding halves. The `settings_reset-` image erases saved settings and pairings. See [Flash and pair](#flash-and-pair).
 
-west build -s zmk/app -d build/right -b nice_nano@2.0.0//zmk -- \
-  -DZMK_CONFIG="$repo/config" -DZMK_EXTRA_MODULES="$repo" \
-  -DSHIELD=autotome_right -DCONFIG_ZMK_STUDIO=y
-```
+### Rebuild after changes
 
-Flash `build/left/zephyr/zmk.uf2` and `build/right/zephyr/zmk.uf2` to their respective halves. Both files have the same name, so keep them in separate directories.
+From the repository root, enter `nix develop` again in each new shell if you use Nix.
 
-The builds read your keymap directly from the repository. If [west.yml](config/west.yml) changes, copy it into the West workspace's `config/` directory again and run `west update`. See [build.yaml](build.yaml) for all targets, including the settings reset image.
+- After editing the keymap, run `just build all` or build one half with `just build autotome_left` or `just build autotome_right`.
+- After changes to [config/west.yml](config/west.yml), run `just update` followed by `just build all -p always` to rebuild from scratch.
+- If you previously used a separate West workspace, open a fresh shell without the old `ZEPHYR_BASE` override. Run `just init` if the repository has no `.west/` directory, or `just update` and `west zephyr-export` if it does. Then run `just build all -p always`.
 
 ## License
 

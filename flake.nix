@@ -20,11 +20,15 @@
       system: let
         pkgs = nixpkgs.legacyPackages.${system};
         zephyr = zephyr-nix.packages.${system};
+        # ZMK Studio's nanopb generator imports google.protobuf.
+        pythonEnv = zephyr.pythonEnv.override {
+          extraPackages = ps: [ ps.protobuf ];
+        };
       in {
         default = pkgs.mkShellNoCC {
           packages =
             [
-              zephyr.pythonEnv
+              pythonEnv
               (zephyr.sdk-0_16.override {targets = ["arm-zephyr-eabi"];})
 
               pkgs.cmake
@@ -38,7 +42,7 @@
             ];
 
           env = {
-            PYTHONPATH = "${zephyr.pythonEnv}/${zephyr.pythonEnv.sitePackages}";
+            PYTHONPATH = "${pythonEnv}/${pythonEnv.sitePackages}";
           };
 
           shellHook = ''

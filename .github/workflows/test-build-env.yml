@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - Justfile
+      - config/west.yml
+      - zephyr/module.yml
       - nix/**
       - flake.*
       - .github/workflows/test-build-env.yml
