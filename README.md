@@ -1,6 +1,6 @@
 # Autotome
 
-Autotome is a wireless split keyboard with 56 hot-swappable MX switches, two push-button rotary encoders, and a 3D-printed case. It runs ZMK on a pair of nice!nano v2 controllers. The left half connects to your computer over USB or Bluetooth. The right half connects wirelessly to the left.
+Autotome is a custom wireless split mechanical keyboard. The layout is ortholinear columnar stagger. The default layout is 56 keys (similar to lily58/sofle) but the top row is breakable which turns it into a 44 key layout (similar to corne). It also has two push-button rotary encoders. The case is 3d printed. It runs ZMK on a pair of nice!nano v2 controllers.
 
 <!-- Add a photo of the assembled keyboard here. -->
 
@@ -13,6 +13,17 @@ Autotome is a wireless split keyboard with 56 hot-swappable MX switches, two pus
 - **Order PCBs** using either the [standard Gerbers](pcb/production/autotome.zip) or the [panelized Gerbers](pcb/production/autotome-panel.zip). Both designs include the left and right halves. Check the board outline in your manufacturer's viewer before ordering.
 - **Inspect the board** using the [front](pcb/autotome%20front.png) and [back](pcb/autotome%20back.png) renders. To edit the design, open the [KiCad 10 project](pcb/autotome.kicad_pro). The [panel project](pcb/autotome-panel.kicad_pro) is separate.
 - **Print the case** using the [3MF files and Onshape model](case/README.md). Preview the bottom and plate together in your slicer and check the encoder opening and screw alignment for each hand before printing.
+
+### JLCPCB settings for the panel
+
+Upload the [panelized Gerbers](pcb/production/autotome-panel.zip) and check that the preview shows a **277.5 × 128.5 mm** panel with one left half and one right half.
+
+| JLCPCB setting | Original order | Why |
+| --- | --- | --- |
+| Delivery Format | Panel by Customer | The Gerbers already include the panel and breakaway tabs. |
+| Different Design | 2 | The left and right halves have different layouts. |
+| PCB Color | Black | Optional. Choose any solder mask color you prefer. |
+| Confirm Production File | Yes | Optional. [Review and approve the production files](https://jlcpcb.com/help/article/how-to-confirm-the-production-file) before fabrication. |
 
 ### Parts for one keyboard
 
