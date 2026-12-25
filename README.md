@@ -33,9 +33,9 @@ The [PCB bill of materials](pcb/production/bom.csv) lists footprints and referen
 2. Connect one controller over USB with a data cable. Enter its UF2 bootloader using the controller's reset procedure. On an already running Autotome, use **SYS + G** for the left half or **SYS + H** for the right.
 3. Copy the UF2 matching that half to the bootloader drive. It will reboot. Repeat with the other half. **Skip `settings_reset` during normal installation.** It erases saved settings and pairings.
 4. Power on both halves. Test keys on both sides with the left half connected over USB.
-5. For Bluetooth, disconnect USB with both halves on battery power. Hold **SYS** (immediately left of **Z**) and tap **1**. Select **autotome** in your device's Bluetooth settings. Use **SYS + 2** for a second device.
+5. For Bluetooth, disconnect USB with both halves on battery power. Hold **SYS** (immediately left of **Z**) and tap **1**. Select **autotome** in your device's Bluetooth settings. Use **SYS + 2**, **SYS + 3**, or **SYS + 4** to select another profile and pair a different device.
 
-To replace a paired device, select its profile, press **SYS + 5** to clear it, and forget **autotome** on the old host before pairing again. The current [Bluetooth settings](config/autotome.conf) allow three bonds. The right half uses one, leaving two host profiles. **SYS + 3** and **SYS + 4** have bindings but no available slots.
+To replace a paired device, select its profile, press **SYS + 5** to clear it, and forget **autotome** on the old host before pairing again.
 
 ## Keymap
 
@@ -57,7 +57,7 @@ Tap the home row to type. Hold **A S D F** for GUI, Alt, Shift, Ctrl, or **J K L
 | FN | U / I / O / P | `{` / `}` / `[` / `]` |
 | FN | D / F | Caps Word / Mute |
 | FN | ; / Slash | Print Screen / Insert |
-| SYS | 1 / 2 | Select Bluetooth host 1 / 2 |
+| SYS | 1 through 4 | Select Bluetooth profile 1 through 4 |
 | SYS | 5 | Clear the selected Bluetooth pairing |
 | SYS | T | Unlock ZMK Studio |
 | SYS | G / H | Enter bootloader on left / right |
