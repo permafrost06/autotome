@@ -27,16 +27,27 @@ Upload the [panelized Gerbers](pcb/production/autotome-panel.zip) and check that
 
 ### Parts for one keyboard
 
-| Quantity | Part |
-| ---: | --- |
-| 2 | nice!nano v2 controllers, one per half |
-| 56 each | Kailh MX hot-swap sockets, MX switches, and keycaps |
-| 58 | 1N4148 through-hole diodes, including one per encoder button |
-| 2 | EC11E rotary encoders with push switches |
-| 2 | SPDT slide switches, C&K OS102011MS2Q footprint |
-| 2 | JST XH 2-pin battery connectors, 2.50 mm pitch |
+The same PCB supports **soldered and hot-swap MX switches**. For a soldered build, solder the switches directly to the PCB. For a hot-swap build, the only extra parts are **Kailh MX hot-swap sockets**, one per switch (56 for the full layout or 44 with the top row removed).
 
-The [PCB bill of materials](pcb/production/bom.csv) lists footprints and reference designators. Also plan for controller headers or sockets, batteries for wireless use, encoder knobs, and case hardware. Check battery clearance and connector polarity against the case and [schematic](pcb/autotome.kicad_sch). Battery dimensions and screw lengths are unspecified.
+#### Barebones kit (56 keys)
+
+| Item | Quantity |
+| --- | ---: |
+| PCB set (left and right halves) | 1 |
+| 1N4148 through-hole diodes (including two for the encoder buttons) | 58 |
+| SuperMini controllers | 2 |
+| EC11E rotary encoders with push switches | 2 |
+| SPDT slide switches (C&K OS102011MS2Q footprint) | 2 |
+| Reset switches | 2 |
+| Batteries | 2 |
+| Male JST connectors | 2 |
+| Female JST connectors | 2 |
+| Female headers | 3 |
+| Screw and nut pairs | 8 |
+
+For either build, supply your own MX switches and keycaps (one of each per key) and [print the case](case/README.md).
+
+The [PCB bill of materials](pcb/production/bom.csv) lists footprints and reference designators. Check battery clearance in the case and verify connector polarity against the [schematic](pcb/autotome.kicad_sch).
 
 ## Flash and pair
 
