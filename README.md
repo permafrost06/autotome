@@ -2,6 +2,8 @@
 
 Autotome is a custom wireless split mechanical keyboard. The layout is ortholinear columnar stagger. The default layout is 56 keys (similar to lily58/sofle) but the top row is breakable which turns it into a 44 key layout (similar to corne). It also has two push-button rotary encoders. The case is 3d printed. It runs ZMK on a pair of nice!nano v2 controllers.
 
+I use the [corneish branch](https://github.com/permafrost06/autotome/tree/corneish) for my personal 40-key layout. It omits the top row and the two outermost thumb keys on each half (the leftmost two on the left and the rightmost two on the right).
+
 ![Autotome split keyboard with cream, black, and red keycaps below a laptop running Monkeytype](photos/autotome.jpg)
 
 [Build the keyboard](#build-the-keyboard) · [Flash and pair](#flash-and-pair) · [Keymap](#keymap) · [Build firmware locally](#build-firmware-locally)
