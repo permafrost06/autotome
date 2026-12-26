@@ -47,7 +47,7 @@ The [PCB bill of materials](pcb/production/bom.csv) lists footprints and referen
 
 ## Flash and pair
 
-1. Download and extract the **firmware** artifact from a successful [Corneish build](https://github.com/permafrost06/autotome/actions/workflows/build-nix.yml?query=branch%3Acorneish) or [build locally](#build-firmware-locally). Check that the run is for `corneish` because both branches use the same filenames.
+1. Download the left and right UF2 files from the [Corneish 40-key release (v1.0.0-corneish)](https://github.com/permafrost06/autotome/releases/tag/v1.0.0-corneish).
 2. Connect one controller over USB with a data cable. Enter its UF2 bootloader by double tapping the reset button.
 3. Copy the matching UF2 file (`autotome_left` or `autotome_right`) to the bootloader drive. Repeat steps 2 and 3 for the other half.
 
