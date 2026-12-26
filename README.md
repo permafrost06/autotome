@@ -92,6 +92,8 @@ You can bind **F13** to run a script. For example, I use it to switch between th
 
 Keys can be remapped using [ZMK Studio](https://zmk.studio/) (default unlock shortcut **SYS + T**) or by editing [autotome.keymap](config/autotome.keymap).
 
+The layers in [autotome.keymap](config/autotome.keymap) are formatted with [zmk-keymap-spacer](https://github.com/permafrost06/zmk-keymap-spacer) using [autotome.layout](autotome.layout) as the layout file.
+
 To refresh the diagrams after editing the keymap, run `uv run draw/render.py` from the repository root.
 
 ## Build firmware locally
