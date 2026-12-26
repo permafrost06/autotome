@@ -1,3 +1,4 @@
+name: autotome
 build:
   settings:
     board_root: .
