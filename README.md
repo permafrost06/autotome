@@ -10,9 +10,8 @@ Autotome is a custom wireless split mechanical keyboard. The layout is ortholine
 
 ### PCB and case
 
-- **Order PCBs** using either the [standard Gerbers](pcb/production/autotome.zip) or the [panelized Gerbers](pcb/production/autotome-panel.zip). Both designs include the left and right halves. Check the board outline in your manufacturer's viewer before ordering.
-- **Inspect the board** using the [front](pcb/autotome%20front.png) and [back](pcb/autotome%20back.png) renders. To edit the design, open the [KiCad 10 project](pcb/autotome.kicad_pro). The [panel project](pcb/autotome-panel.kicad_pro) is separate.
-- **Print the case** using the [3MF files and Onshape model](case/README.md). Preview the bottom and plate together in your slicer and check the encoder opening and screw alignment for each hand before printing.
+- **Order PCBs** using either the [standard Gerbers](pcb/production/autotome.zip) or the [panelized Gerbers](pcb/production/autotome-panel.zip).
+- **Print the case** using the 3MF files in the [case folder](case/).
 
 ### JLCPCB settings for the panel
 
