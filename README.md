@@ -77,40 +77,20 @@ Tap a home-row key to type its letter or punctuation. Hold it while pressing a k
 
 ### Encoders and shortcuts
 
-Turn the left encoder for volume and press it to mute. Turn the right encoder for brightness and press it for **F13**. These controls work on all three layers.
+Turn the left encoder for volume and press it to mute. Turn the right encoder for brightness and press it for **F13**.
 
-<details>
-<summary>Thumb keys, modifiers and shortcuts in text</summary>
+You can bind **F13** to run a script. For example, I use it to switch between the Breeze Dark and Breeze Light color schemes in KDE Plasma.
 
-Thumb keys are listed from left to right as you look down at the keyboard.
-
-| Half | Thumb keys | Turn encoder | Press encoder |
-| --- | --- | --- | --- |
-| Left | Shift · Delete · FN · Space | Volume | Mute |
-| Right | Enter · FN · Backspace · Right GUI | Brightness | F13 |
-
-Tap the home row to type. Hold **A S D F** for GUI, Alt, Shift, Ctrl, or **J K L ;** for Ctrl, Shift, Alt, GUI. These modifiers are designed for shortcuts with the opposite hand or a thumb key.
-
-| Hold | Tap | Action |
-| --- | --- | --- |
-| Either FN | 1 through 0 | F1 through F10 |
-| FN | Z / X | F11 / F12 |
-| FN | H / J / K / L | Left / Down / Up / Right |
-| FN | N / M / , / . | Home / Page Up / Page Down / End |
-| FN | U / I / O / P | `{` / `}` / `[` / `]` |
-| FN | D / F | Caps Word / Mute |
-| FN | ; / Slash | Print Screen / Insert |
-| SYS | 1 through 4 | Select Bluetooth profile 1 through 4 |
-| SYS | 5 | Clear the selected Bluetooth pairing |
-| SYS | T | Unlock ZMK Studio |
-| SYS | G / H | Enter bootloader on left / right |
-| SYS | B / N | Reboot left / right |
-
-</details>
+```bash
+[[ "$(kreadconfig6 --group General --key ColorScheme 2>/dev/null ||
+     kreadconfig5 --group General --key ColorScheme)" == "BreezeDark" ]] &&
+  plasma-apply-colorscheme BreezeLight ||
+  plasma-apply-colorscheme BreezeDark
+```
 
 ### Customize the keymap
 
-To remap keys over USB, connect the left half, open [ZMK Studio](https://zmk.studio/), connect to the keyboard, and press **SYS + T**. To change the compiled defaults, edit [autotome.keymap](config/autotome.keymap). The [shield files](boards/shields/autotome/) define the physical layout, matrix wiring, and encoders.
+Keys can be remapped using [ZMK Studio](https://zmk.studio/) (default unlock shortcut **SYS + T**) or by editing [autotome.keymap](config/autotome.keymap).
 
 To refresh the diagrams after editing the keymap, run `uv run draw/render.py` from the repository root.
 
