@@ -10,19 +10,16 @@ Autotome is a custom wireless split mechanical keyboard. The layout is ortholine
 
 ### PCB and case
 
-- **Order PCBs** using either the [standard Gerbers](pcb/production/autotome.zip) or the [panelized Gerbers](pcb/production/autotome-panel.zip).
-- **Print the case** using the 3MF files in the [case folder](case/).
+- **Order PCBs** using the [panelized Gerbers](pcb/production/autotome-panel.zip).
+- **Print the case** using the 3MF files in the [case folder](case/). [Open the 3D model in Onshape](https://cad.onshape.com/documents/d3ea01aea4113cc07a8a19b2/w/0d3c0945c58b468cdf1b4241/e/b135d95a6af311ff310d1711?renderMode=0&uiState=6b2eb7abc0f1807ef87e83ef).
 
 ### JLCPCB settings for the panel
 
-Upload the [panelized Gerbers](pcb/production/autotome-panel.zip) and check that the preview shows a **277.5 × 128.5 mm** panel with one left half and one right half.
-
-| JLCPCB setting | Original order | Why |
+| JLCPCB setting | Original order | Reason |
 | --- | --- | --- |
 | Delivery Format | Panel by Customer | The Gerbers already include the panel and breakaway tabs. |
 | Different Design | 2 | The left and right halves have different layouts. |
 | PCB Color | Black | Optional. Choose any solder mask color you prefer. |
-| Confirm Production File | Yes | Optional. [Review and approve the production files](https://jlcpcb.com/help/article/how-to-confirm-the-production-file) before fabrication. |
 
 ### Parts for one keyboard
 
@@ -44,19 +41,17 @@ The same PCB supports **soldered and hot-swap MX switches**. For a soldered buil
 | Female headers | 3 |
 | Screw and nut pairs | 8 |
 
-For either build, supply your own MX switches and keycaps (one of each per key) and [print the case](case/README.md).
-
-The [PCB bill of materials](pcb/production/bom.csv) lists footprints and reference designators. Check battery clearance in the case and verify connector polarity against the [schematic](pcb/autotome.kicad_sch).
+The [PCB bill of materials](pcb/production/bom.csv) lists footprints and reference designators.
 
 ## Flash and pair
 
-1. Open [Build ZMK firmware (nix)](https://github.com/permafrost06/autotome/actions/workflows/build-nix.yml). Download and extract the **firmware** artifact from a successful run. If no artifact is available, run the workflow in your fork or [build locally](#build-firmware-locally).
-2. Connect one controller over USB with a data cable. Enter its UF2 bootloader using the controller's reset procedure. On an already running Autotome, use **SYS + G** for the left half or **SYS + H** for the right.
-3. Copy the UF2 matching that half to the bootloader drive. It will reboot. Repeat with the other half. **Skip `settings_reset` during normal installation.** It erases saved settings and pairings.
-4. Power on both halves. Test keys on both sides with the left half connected over USB.
-5. For Bluetooth, disconnect USB with both halves on battery power. Hold **SYS** (immediately left of **Z**) and tap **1**. Select **autotome** in your device's Bluetooth settings. Use **SYS + 2**, **SYS + 3**, or **SYS + 4** to select another profile and pair a different device.
+1. Download the firmware from the [latest Autotome release](https://github.com/permafrost06/autotome/releases/latest). If it’s packaged as a ZIP file, extract it to access the UF2 files.
+2. Connect one controller over USB with a data cable. Enter its UF2 bootloader by double tapping the reset button.
+3. Copy the matching UF2 file (`autotome_left` or `autotome_right`) to the bootloader drive. Repeat steps 2 and 3 for the other half.
 
-To replace a paired device, select its profile, press **SYS + 5** to clear it, and forget **autotome** on the old host before pairing again.
+The keyboard is ready to use over USB or Bluetooth. If the right side is unresponsive at this stage, flash `settings_reset` to both halves and redo steps 2 and 3.
+
+To build your own firmware, fork this repository and run **Build ZMK firmware (nix)** from the Actions tab. See [ZMK’s GitHub Actions guide](https://zmk.dev/docs/user-setup) or follow the [local build instructions](#build-firmware-locally).
 
 ## Keymap
 
@@ -102,7 +97,7 @@ If you already have a ZMK development environment, skip `nix develop`. You need 
 
 Run `just init` once per checkout. It downloads the pinned dependencies into the repository root. West puts Zephyr in `zephyr-upstream/`, leaving [zephyr/module.yml](zephyr/module.yml) in place so ZMK can find the Autotome shield.
 
-Find the UF2 files in `firmware/`. Flash the files starting with `autotome_left-` and `autotome_right-` to the corresponding halves. The `settings_reset-` image erases saved settings and pairings. See [Flash and pair](#flash-and-pair).
+Find the UF2 files in `firmware/`. Flash the files starting with `autotome_left-` and `autotome_right-` to the corresponding halves. See [Flash and pair](#flash-and-pair).
 
 ### Rebuild after changes
 
