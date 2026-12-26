@@ -55,7 +55,34 @@ To build your own firmware, fork this repository and run **Build ZMK firmware (n
 
 ## Keymap
 
-The default layer uses QWERTY with a number row. The thumb keys below read from left to right as you look down at the keyboard.
+<img src="draw/overview.svg" alt="Autotome 56-key QWERTY layout with home-row modifiers, FN shortcuts above the keys and SYS shortcuts below" width="100%">
+
+[View each layer separately](draw/layers.svg) · [Keymap source](config/autotome.keymap) · Drawn with [keymap-drawer](https://github.com/caksoylar/keymap-drawer)
+
+### Layers at a glance
+
+| Layer | How to access it | What it does |
+| --- | --- | --- |
+| **DEF** | Default | QWERTY with a number row and home-row mods |
+| **FN** | Hold either green thumb key | Function keys, arrows, navigation, brackets and Caps Word |
+| **SYS** | Hold the purple key to the left of **Z** | Bluetooth profiles, ZMK Studio unlock, bootloader and reset |
+
+Read the center of each key for the default action, the top for **FN**, and the purple label at the bottom for **SYS**. The orange labels show home-row modifiers.
+
+### Home-row mods
+
+Many of Autotome’s mods come directly from [urob’s ZMK config](https://github.com/urob/zmk-config/), including the approach behind [“timeless” home-row mods](https://github.com/urob/zmk-config/#timeless-homerow-mods).
+
+Tap a home-row key to type its letter or punctuation. Hold it while pressing a key with the opposite hand or a thumb to use its modifier. For example, hold **J** and tap **C** for **Ctrl+C**. The mirrored modifiers let you use either hand for shortcuts.
+
+### Encoders and shortcuts
+
+Turn the left encoder for volume and press it to mute. Turn the right encoder for brightness and press it for **F13**. These controls work on all three layers.
+
+<details>
+<summary>Thumb keys, modifiers and shortcuts in text</summary>
+
+Thumb keys are listed from left to right as you look down at the keyboard.
 
 | Half | Thumb keys | Turn encoder | Press encoder |
 | --- | --- | --- | --- |
@@ -79,7 +106,13 @@ Tap the home row to type. Hold **A S D F** for GUI, Alt, Shift, Ctrl, or **J K L
 | SYS | G / H | Enter bootloader on left / right |
 | SYS | B / N | Reboot left / right |
 
+</details>
+
+### Customize the keymap
+
 To remap keys over USB, connect the left half, open [ZMK Studio](https://zmk.studio/), connect to the keyboard, and press **SYS + T**. To change the compiled defaults, edit [autotome.keymap](config/autotome.keymap). The [shield files](boards/shields/autotome/) define the physical layout, matrix wiring, and encoders.
+
+To refresh the diagrams after editing the keymap, run `uv run draw/render.py` from the repository root.
 
 ## Build firmware locally
 
