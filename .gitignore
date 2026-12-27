@@ -5,7 +5,7 @@
 modules
 firmware
 /zephyr-upstream/
-zmk
+/zmk/
 .history
 *.lck
 *.kicad_prl

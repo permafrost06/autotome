@@ -1,5 +1,13 @@
 parse_config:
+  # SYS is activated by NUM + FN. Mark both holds in render.py.
+  zmk_preamble: |
+    #define KEYMAP_DRAWER
+    #define ZMK_CONDITIONAL_LAYER(name, layers, target)
   raw_binding_map:
+    "&dm DM_REC 0": Rec
+    "&dm DM_STP 0": Stop
+    "&dm DM_PLY 0": Play
+    "&kp C_PP": Play/Pause
     "&hml LGUI A": {t: A, h: GUI}
     "&hml LALT S": {t: S, h: Alt}
     "&hml LSHFT D": {t: D, h: Shift}
@@ -38,9 +46,9 @@ draw_config:
     text.label { stroke: none; fill: #34445a; }
     text.shifted, .layer-FN text.key { fill: #006c69; }
     text.hold { fill: #884712; }
-    text.system.hold, .layer-SYS text.key { fill: #6441ad; }
-    rect.held, rect.fn { fill: #c6f4ea; stroke: #569f97; }
-    rect.sys { fill: #e7deff; stroke: #9c87dc; }
+    text.system.hold, .layer-SYS text.key, .layer-SYM text.key { fill: #6441ad; }
+    rect.held, rect.fn, rect.num { fill: #c6f4ea; stroke: #569f97; }
+    rect.sym { fill: #e7deff; stroke: #9c87dc; }
     rect.mod { fill: #fff1d9; }
     rect.encoder { rx: 26px; fill: #e0e7f0; }
     rect.trans { fill: #ebeff5; }

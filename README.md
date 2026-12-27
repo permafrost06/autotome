@@ -63,19 +63,27 @@ To build your own firmware, fork this repository and run **Build ZMK firmware (n
 
 ## Keymap
 
-<img src="draw/overview.svg" alt="Autotome 56-key QWERTY layout with home-row modifiers, FN shortcuts above the keys and SYS shortcuts below" width="100%">
+<img src="draw/overview.svg" alt="Autotome 56-key QWERTY layout with NUM on Delete and FN on Backspace" width="100%">
 
-[View each layer separately](draw/layers.svg) · [Keymap source](config/autotome.keymap) · Drawn with [keymap-drawer](https://github.com/caksoylar/keymap-drawer)
+[View all five layers](draw/layers.svg) · [Keymap source](config/autotome.keymap) · Drawn with [keymap-drawer](https://github.com/caksoylar/keymap-drawer)
 
 ### Layers at a glance
 
 | Layer | How to access it | What it does |
 | --- | --- | --- |
 | **DEF** | Default | QWERTY with a number row and home-row mods |
-| **FN** | Hold either green thumb key | Function keys, arrows, navigation, brackets and Caps Word |
-| **SYS** | Hold the purple key to the left of **Z** | Bluetooth profiles, ZMK Studio unlock, bootloader and reset |
+| **NUM** | Hold **Delete** next to **Space** | Numbers, navigation, Caps Word and macros |
+| **FN** | Hold **Backspace** next to **Enter** | F1–F12, navigation, Caps Word, macros and media controls |
+| **SYS** | Hold **Delete + Backspace** | Bluetooth, ZMK Studio unlock, bootloader and reset |
+| **SYM** | Hold the key to the left of **Z** | Symbols and brackets |
 
-Read the center of each key for the default action, the top for **FN**, and the purple label at the bottom for **SYS**. The orange labels show home-row modifiers.
+The outer Delete and Backspace keys always send their usual keycodes.
+
+The center label shows what you type. The orange label shows what happens when you hold the key. Teal labels show **NUM** and **FN** actions. For example, **NUM + Q** types **1** and **FN + Q** sends **F1**.
+
+On **NUM** or **FN**, press **A** to start recording a macro, **S** to stop and **=** to play it back. Both layers use the same recording slot.
+
+On **SYS**, use **Tab**, **Q**, **W** or **E** to select Bluetooth profiles 1–4, **R** to clear the selected profile and **T** to unlock ZMK Studio.
 
 ### Home-row mods
 
@@ -85,7 +93,7 @@ Tap a home-row key to type its letter or punctuation. Hold it while pressing a k
 
 ### Encoders and shortcuts
 
-Turn the left encoder for volume and press it to mute. Turn the right encoder for brightness and press it for **F13**.
+Turn the left encoder for volume and press it to mute. While holding **FN**, turn the left encoder to move the cursor left or right and press it to play or pause. Turn the right encoder for brightness and press it for **F13**.
 
 You can bind **F13** to run a script. For example, I use it to switch between the Breeze Dark and Breeze Light color schemes in KDE Plasma.
 

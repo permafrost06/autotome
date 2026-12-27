@@ -124,7 +124,8 @@ test $testpath *FLAGS:
         echo "Running $testcase..."
         rm -rf "$build_dir"
         west build -s zmk/app -d "$build_dir" -b native_sim//zmk_test_mock -- \
-            -DCONFIG_ASSERT=y -DZMK_CONFIG="$config_dir"
+            -DCONFIG_ASSERT=y -DZMK_CONFIG="$config_dir" \
+            -DZMK_EXTRA_MODULES="{{ justfile_directory() }}"
     fi
 
     ${build_dir}/zephyr/zmk.exe | sed -e "s/.*> //" |

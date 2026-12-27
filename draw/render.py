@@ -16,30 +16,33 @@ layers = yaml.safe_load(parsed)["layers"]
 def draw(name, data):
     subprocess.run(
         [*drawer, "draw", "-d", layout, "-o", f"draw/{name}.svg", "-"],
-        input=yaml.safe_dump({"layers": data}, allow_unicode=True),
+        input=yaml.safe_dump({"layers": data}, allow_unicode=True, sort_keys=False),
         text=True,
         check=True,
     )
 
 
 overview = []
-for i, (base, fn, sys) in enumerate(zip(layers["DEF"], layers["FN"], layers["SYS"], strict=True)):
+for i, (base, num, fn) in enumerate(zip(layers["DEF"], layers["NUM"], layers["FN"], strict=True)):
     key = dict(base) if isinstance(base, dict) else {"t": base}
-    if base in ("FN", "SYS"):
-        # Either thumb can activate FN. The parser marks only the first one.
-        layers[base][i] = {"t": base, "type": base.lower()}
-        key["type"] = base.lower()
+    if key.get("h") in ("NUM", "FN"):
+        layer = key["h"]
+        key["type"] = layer.lower()
+        for target in (layer, "SYS"):
+            layers[target][i] = {"t": layer, "type": key["type"]}
+    elif base == "SYM":
+        key["type"] = "sym"
+        layers["SYM"][i] = key.copy()
     elif "h" in key:
         key["type"] = "mod"
     elif i in (42, 43):
         key["type"] = "encoder"
     layers["DEF"][i] = key.copy()
 
-    if isinstance(fn, str):
-        key["s"] = fn
-    if isinstance(sys, str):
-        key["h"] = sys
-        key["type"] = "system"
+    # Combine shared actions and show distinct NUM / FN actions in order.
+    labels = [v for v in (num, fn) if isinstance(v, str)]
+    if labels:
+        key["s"] = " / ".join(dict.fromkeys(labels))
     overview.append(key)
 
 draw("overview", {"Autotome": overview})
