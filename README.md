@@ -124,6 +124,19 @@ From the repository root, enter `nix develop` again in each new shell if you use
 - After changes to [config/west.yml](config/west.yml), run `just update` followed by `just build all -p always` to rebuild from scratch.
 - If you previously used a separate West workspace, open a fresh shell without the old `ZEPHYR_BASE` override. Run `just init` if the repository has no `.west/` directory, or `just update` and `west zephyr-export` if it does. Then run `just build all -p always`.
 
+## Sponsors and contributors
+
+Thank you to everyone who helped make Autotome possible.
+
+- shaikh47
+- turkidot
+- protibimbok
+- shayonised
+- labaf
+- SamBoga
+- samiha00
+- oltsuboi
+
 ## License
 
 Autotome’s original firmware configuration and build scripts use [MIT](LICENSES/MIT.txt), the PCB and case designs use [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt), and the documentation uses [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See the [licensing guide](LICENSE.md) for attribution and third-party exclusions.
