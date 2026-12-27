@@ -12,6 +12,10 @@ I use the [corneish branch](https://github.com/permafrost06/autotome/tree/cornei
 
 ### PCB and case
 
+![KiCad PCB Editor view of both Autotome halves showing switch footprints and copper traces](pcb/autotome-editor.png)
+
+![Front view of both Autotome PCB halves showing the breakaway top rows, controllers, and rotary encoders](pcb/autotome%20front.png)
+
 - **Order PCBs** using the [panelized Gerbers](pcb/production/autotome-panel.zip).
 - **Print the case** using the 3MF files in the [case folder](case/). [Open the 3D model in Onshape](https://cad.onshape.com/documents/d3ea01aea4113cc07a8a19b2/w/0d3c0945c58b468cdf1b4241/e/b135d95a6af311ff310d1711?renderMode=0&uiState=6b2eb7abc0f1807ef87e83ef).
 
